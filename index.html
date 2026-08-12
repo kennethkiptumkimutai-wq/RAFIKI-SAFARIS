@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rafiki Safaris — Where Every Journey Begins With Friendship</title>
+<meta name="description" content="Luxury and authentic safari experiences across Kenya, Tanzania and Uganda. Guided by locals who call East Africa home.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --dusk:#14181F;
+    --dusk-2:#1D232D;
+    --ochre:#C97A2B;
+    --ochre-light:#E3A45B;
+    --acacia:#5B6B4F;
+    --acacia-light:#8CA37B;
+    --clay:#9C5B3C;
+    --ivory:#EDE6D6;
+    --ivory-dim:#B9B2A2;
+    --charcoal:#21241F;
+    --paper:#F6F2E9;
+    --line:rgba(237,230,214,0.16);
+    --line-dark:rgba(33,36,31,0.12);
+    --font-display:'Fraunces', serif;
+    --font-body:'Work Sans', sans-serif;
+    --font-mono:'Space Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--charcoal);
+    font-family:var(--font-body);
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block; max-width:100%; height:auto;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:16px; height:1px; background:currentColor; opacity:0.6;}
+  h1,h2,h3{font-family:var(--font-display); font-weight:500; line-height:1.08;}
+  .btn{
+    font-family:var(--font-body);
+    font-weight:500;
+    font-size:14px;
+    letter-spacing:0.01em;
+    padding:14px 28px;
+    border-radius:2px;
+    display:inline-flex; align-items:center; gap:10px;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:all .25s ease;
+  }
+  .btn-solid{background:var(--ochre); color:var(--dusk);}
+  .btn-solid:hover{background:var(--ochre-light);}
+  .btn-outline{border-color:rgba(237,230,214,0.5); color:var(--ivory);}
+  .btn-outline:hover{border-color:var(--ivory); background:rgba(237,230,214,0.08);}
+  .btn-outline-dark{border-color:rgba(33,36,31,0.35); color:var(--charcoal);}
+  .btn-outline-dark:hover{background:rgba(33,36,31,0.06);}
+  .btn-whatsapp{background:#25D366; color:#fff;}
+  .btn-whatsapp:hover{background:#1ebe57;}
+
+  /* NAV */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:linear-gradient(to bottom, rgba(20,24,31,0.92), rgba(20,24,31,0.4));
+    padding:18px 0;
+    transition: background .3s ease;
+  }
+  nav.scrolled{background:rgba(20,24,31,0.96); backdrop-filter:blur(8px);}
+  nav .wrap{display:flex; align-items:center; justify-content:space-between;}
+  .logo{font-family:var(--font-display); font-size:20px; color:var(--ivory); font-weight:600; letter-spacing:0.01em; display:flex; align-items:center; gap:12px;}
+  .logo span{color:var(--ochre-light);}
+  .logo-badge{
+    background:var(--paper); border-radius:50%;
+    width:44px; height:44px; padding:3px;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 2px 10px rgba(0,0,0,0.35);
+  }
+  .logo-badge img{width:100%; height:100%; object-fit:contain; border-radius:50%;}
+  .nav-links{display:flex; gap:32px; font-size:14px; color:var(--ivory-dim);}
+  .nav-links a:hover{color:var(--ivory);}
+  .nav-actions{display:flex; align-items:center; gap:12px;}
+
+  /* Mobile menu */
+  .hamburger{
+    display:none; flex-direction:column; gap:5px; cursor:pointer;
+    background:none; border:none; padding:6px;
+  }
+  .hamburger span{display:block; width:22px; height:2px; background:var(--ivory); transition:all .25s;}
+  .mobile-menu{
+    display:none; position:fixed; inset:0; background:var(--dusk);
+    z-index:99; flex-direction:column; justify-content:center; align-items:center; gap:28px;
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{color:var(--ivory); font-size:22px; font-family:var(--font-display);}
+  .mobile-menu .close-btn{position:absolute; top:24px; right:24px; background:none; border:none; color:var(--ivory); font-size:28px; cursor:pointer;}
+
+  /* HERO */
+  .hero{
+    position:relative; min-height:100vh;
+    background:var(--dusk);
+    display:flex; flex-direction:column; justify-content:flex-end;
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute; inset:0;
+    background-image:url('images/pexels-akos-helgert-82252426-9185426.jpg');
+    background-size:cover; background-position:center 55%;
+    filter:sepia(0.25) saturate(1.1) brightness(0.58) contrast(1.05);
+  }
+  .hero-scrim{
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(20,24,31,0.55) 0%, rgba(20,24,31,0.2) 40%, rgba(20,24,31,0.92) 100%);
+  }
+  .hero-content{position:relative; z-index:2; padding:160px 0 56px;}
+  .hero-content .eyebrow{color:var(--ochre-light); margin-bottom:20px;}
+  .hero h1{
+    font-size:clamp(40px, 6.2vw, 80px);
+    color:var(--ivory);
+    max-width:900px;
+    letter-spacing:-0.015em;
+  }
+  .hero h1 em{font-style:italic; color:var(--ochre-light);}
+  .hero p{
+    color:var(--ivory-dim);
+    font-size:17px;
+    max-width:500px;
+    margin:22px 0 36px;
+  }
+  .hero-actions{display:flex; gap:14px; margin-bottom:48px; flex-wrap:wrap;}
+
+  .horizon{
+    position:relative; z-index:2;
+    height:1px; background:rgba(237,230,214,0.22);
+  }
+  .horizon-fill{
+    height:1px; background:linear-gradient(90deg, var(--ochre-light), var(--ochre));
+    width:0%;
+    animation:draw-horizon 2.2s cubic-bezier(.2,.7,.2,1) 0.4s forwards;
+  }
+  .horizon-sun{
+    position:absolute; top:-4px; width:9px; height:9px; border-radius:50%;
+    background:var(--ochre-light); left:0%;
+    animation:move-sun 2.2s cubic-bezier(.2,.7,.2,1) 0.4s forwards;
+    box-shadow:0 0 12px 2px rgba(227,164,91,0.7);
+  }
+  @keyframes draw-horizon{ to{ width:100%; } }
+  @keyframes move-sun{ to{ left:calc(100% - 9px); } }
+  .hero-coords{
+    position:relative; z-index:2;
+    display:flex; justify-content:space-between;
+    font-family:var(--font-mono); font-size:11px; color:var(--ivory-dim);
+    padding:14px 32px; max-width:1180px; margin:0 auto;
+  }
+
+  /* SECTION generic */
+  section{padding:100px 0;}
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom:48px; gap:24px; flex-wrap:wrap;
+  }
+  .section-head h2{font-size:clamp(28px, 3.4vw, 42px);}
+  .section-head p{color:var(--charcoal); opacity:0.62; max-width:340px; font-size:15px;}
+
+  /* WHY */
+  .why{background:var(--paper);}
+  .why-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--line-dark); border:1px solid var(--line-dark);}
+  .why-card{background:var(--paper); padding:40px 32px;}
+  .why-card .mark{
+    font-family:var(--font-mono); font-size:11px; color:var(--clay); margin-bottom:20px; display:block;
+  }
+  .why-card h3{font-size:21px; margin-bottom:12px;}
+  .why-card p{font-size:14.5px; opacity:0.72; max-width:280px;}
+
+  /* ABOUT */
+  .about{background:var(--dusk); color:var(--ivory);}
+  .about-grid{display:grid; grid-template-columns:1fr 1.1fr; gap:60px; align-items:center;}
+  .about-img{border-radius:2px; overflow:hidden; aspect-ratio:4/5;}
+  .about-img img{width:100%; height:100%; object-fit:cover;}
+  .about .eyebrow{color:var(--ochre-light); margin-bottom:18px;}
+  .about h2{font-size:clamp(28px,3.2vw,40px); margin-bottom:20px;}
+  .about p{color:var(--ivory-dim); margin-bottom:18px; font-size:15.5px;}
+  .about-stats{display:flex; gap:36px; margin-top:32px;}
+  .about-stats div strong{display:block; font-family:var(--font-display); font-size:28px; color:var(--ochre-light);}
+  .about-stats div span{font-size:13px; color:var(--ivory-dim);}
+
+  /* DESTINATIONS */
+  .destinations{background:var(--paper);}
+  .dest-grid{display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:18px;}
+  .dest-card{
+    position:relative; border-radius:2px; overflow:hidden;
+    aspect-ratio:3/4; cursor:pointer;
+  }
+  .dest-card:nth-child(1){grid-row:span 2; aspect-ratio:auto; min-height:520px;}
+  .dest-card img{width:100%; height:100%; object-fit:cover; transition:transform .6s ease;}
+  .dest-card:hover img{transform:scale(1.05);}
+  .dest-scrim{position:absolute; inset:0; background:linear-gradient(180deg, transparent 35%, rgba(20,24,31,0.9) 100%);}
+  .dest-label{position:absolute; left:20px; right:20px; bottom:20px;}
+  .dest-label .eyebrow{color:var(--ochre-light); margin-bottom:6px; font-size:11px;}
+  .dest-label h3{font-size:24px; color:var(--ivory);}
+
+  /* TOURS */
+  .tours{background:var(--paper);}
+  .tour-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:28px;}
+  .tour-card{border:1px solid var(--line-dark); background:#fff; transition:box-shadow .25s;}
+  .tour-card:hover{box-shadow:0 12px 32px rgba(33,36,31,0.08);}
+  .tour-img{position:relative; aspect-ratio:4/3; overflow:hidden;}
+  .tour-img img{width:100%; height:100%; object-fit:cover; transition:transform .5s;}
+  .tour-card:hover .tour-img img{transform:scale(1.04);}
+  .tour-tag{
+    position:absolute; top:12px; left:12px;
+    background:var(--paper); color:var(--clay);
+    font-family:var(--font-mono); font-size:10px; letter-spacing:0.04em; text-transform:uppercase;
+    padding:5px 9px;
+  }
+  .tour-body{padding:20px 22px 22px;}
+  .tour-loc{font-family:var(--font-mono); font-size:11px; color:var(--acacia); margin-bottom:8px; display:block;}
+  .tour-body h3{font-size:18px; margin-bottom:10px;}
+  .tour-meta{display:flex; justify-content:space-between; align-items:center; font-size:13px; opacity:0.7; margin-bottom:16px;}
+  .tour-foot{display:flex; justify-content:space-between; align-items:center; padding-top:14px; border-top:1px solid var(--line-dark);}
+  .tour-price{font-family:var(--font-display); font-size:18px;}
+  .tour-price small{font-family:var(--font-body); font-size:12px; opacity:0.55; font-weight:400;}
+  .tour-link{font-size:13px; font-weight:500; color:var(--clay);}
+
+  /* TESTIMONIALS */
+  .testimonials{background:var(--acacia); color:var(--ivory);}
+  .test-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:36px;}
+  .test-card .stars{color:var(--ochre-light); font-size:13px; letter-spacing:2px; margin-bottom:16px;}
+  .test-card p{font-family:var(--font-display); font-size:19px; font-style:italic; line-height:1.4; margin-bottom:18px;}
+  .test-card .who{font-family:var(--font-mono); font-size:12px; color:rgba(237,230,214,0.75);}
+
+  /* BLOG */
+  .blog{background:var(--paper);}
+  .blog-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:26px;}
+  .blog-card{cursor:pointer;}
+  .blog-card img{aspect-ratio:16/10; object-fit:cover; margin-bottom:16px; border-radius:2px;}
+  .blog-card .eyebrow{color:var(--acacia); font-size:11px; margin-bottom:8px;}
+  .blog-card h3{font-size:18px; line-height:1.3;}
+
+  /* CTA */
+  .cta-strip{background:var(--dusk); padding:90px 0; text-align:center; color:var(--ivory);}
+  .cta-strip h2{font-size:clamp(28px,3.8vw,44px); max-width:600px; margin:0 auto 14px;}
+  .cta-strip p{color:var(--ivory-dim); margin-bottom:32px;}
+  .cta-actions{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+
+  /* FOOTER */
+  footer{background:var(--charcoal); color:var(--ivory-dim); padding:64px 0 28px; font-size:14px;}
+  .foot-grid{display:grid; grid-template-columns:1.5fr 1fr 1fr 1.2fr; gap:36px; padding-bottom:44px; border-bottom:1px solid rgba(237,230,214,0.1);}
+  .foot-logo{font-family:var(--font-display); font-size:20px; color:var(--ivory); margin-bottom:12px; display:flex; align-items:center; gap:10px;}
+  .foot-logo img{width:40px; height:40px; object-fit:contain; border-radius:50%; background:var(--paper); padding:2px;}
+  .foot-col h4{font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:0.05em; color:var(--ivory); margin-bottom:14px;}
+  .foot-col a{display:block; color:var(--ivory-dim); margin-bottom:9px;}
+  .foot-col a:hover{color:var(--ochre-light);}
+  .foot-bottom{display:flex; justify-content:space-between; padding-top:22px; font-size:12.5px; opacity:0.55; flex-wrap:wrap; gap:10px;}
+
+  /* Floating WhatsApp */
+  .float-wa{
+    position:fixed; bottom:24px; right:24px; z-index:90;
+    width:56px; height:56px; border-radius:50%;
+    background:#25D366; color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 6px 20px rgba(37,211,102,0.4);
+    transition:transform .2s;
+  }
+  .float-wa:hover{transform:scale(1.08);}
+  .float-wa svg{width:28px; height:28px;}
+
+  @media (max-width:900px){
+    .wrap{padding:0 20px;}
+    .nav-links, .nav-actions .btn{display:none;}
+    .hamburger{display:flex;}
+    .why-grid, .dest-grid, .tour-grid, .test-grid, .blog-grid, .foot-grid, .about-grid{grid-template-columns:1fr;}
+    .dest-card:nth-child(1){grid-row:auto; aspect-ratio:3/4; min-height:auto;}
+    section{padding:70px 0;}
+    .hero-coords{display:none;}
+    .about-stats{flex-wrap:wrap; gap:24px;}
+  }
+</style>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<style>
+  #safari-map {
+    height: 480px;
+    width: 100%;
+    border-radius: 2px;
+    margin-top: 48px;
+    z-index: 1;
+    box-shadow: 0 8px 32px rgba(20,24,31,0.12);
+  }
+  .leaflet-popup-content-wrapper {
+    border-radius: 2px;
+    font-family: 'Work Sans', sans-serif;
+  }
+  .leaflet-popup-content {
+    margin: 14px 16px;
+    min-width: 180px;
+  }
+  .map-popup h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    margin: 0 0 6px;
+    color: #21241F;
+  }
+  .map-popup p {
+    font-size: 13px;
+    color: #5B6B4F;
+    margin: 0 0 10px;
+  }
+  .map-popup a {
+    font-size: 13px;
+    font-weight: 500;
+    color: #9C5B3C;
+    text-decoration: none;
+  }
+  .map-popup a:hover { text-decoration: underline; }
+  .leaflet-container { font-family: 'Work Sans', sans-serif; }
+</style>
+
+</head>
+<body>
+
+<nav id="mainNav">
+  <div class="wrap">
+    <a href="#" class="logo">
+      <div class="logo-badge"><img src="images/rafiki-safaris-logo.png" alt="Rafiki Safaris"></div>
+      Rafiki <span>Safaris</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html#destinations">Destinations</a>
+      <a href="tours.html">Tours</a>
+      <a href="hiking.html">Hiking</a>
+      <a href="about.html">About</a>
+      <a href="blog.html">Journal</a>
+      <a href="contact.html">Contact</a>
+      <a href="tours.html">Tours</a>
+      <a href="hiking.html">Hiking</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://wa.me/254725569717" class="btn btn-outline" style="padding:9px 18px;" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="tours.html" class="btn btn-solid" style="padding:9px 18px;">Book now</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-btn" id="closeMenu">×</button>
+  <a href="index.html#destinations" onclick="closeMobile()">Destinations</a>
+  <a href="tours.html" onclick="closeMobile()">Tours</a>
+  <a href="hiking.html" onclick="closeMobile()">Hiking</a>
+  <a href="about.html" onclick="closeMobile()">About</a>
+  <a href="contact.html" onclick="closeMobile()">Contact</a>
+  <a href="https://wa.me/254725569717" class="btn btn-whatsapp" target="_blank" rel="noopener">Chat on WhatsApp</a>
+</div>
+
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-scrim"></div>
+  <div class="wrap hero-content">
+    <div class="eyebrow">01°S, 35°E — Maasai Mara, Kenya</div>
+    <h1>Explore East Africa<br><em>like a local.</em></h1>
+    <p>Luxury journeys and authentic adventures across Kenya, Tanzania, and Uganda — guided by the people who call it home.</p>
+    <div class="hero-actions">
+      <a href="tours.html" class="btn btn-solid">Explore tours</a>
+      <a href="index.html#destinations" class="btn btn-outline">See destinations</a>
+    </div>
+  </div>
+  <div class="hero-coords">
+    <span>KENYA · TANZANIA · UGANDA</span>
+    <span>EST. NAIROBI</span>
+  </div>
+  <div class="horizon"><div class="horizon-fill"></div><div class="horizon-sun"></div></div>
+</header>
+
+<section class="why">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Why travel with<br>Rafiki Safaris</h2>
+      <p>Three commitments that shape every itinerary we build.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <span class="mark">FIELD-TESTED</span>
+        <h3>Hidden gems</h3>
+        <p>We route you past the crowded viewpoints toward places most travelers never find.</p>
+      </div>
+      <div class="why-card">
+        <span class="mark">CARBON OFFSET</span>
+        <h3>Low-impact travel</h3>
+        <p>Every itinerary is offset, and a share of proceeds funds community conservancies.</p>
+      </div>
+      <div class="why-card">
+        <span class="mark">ON CALL 24/7</span>
+        <h3>Ground support</h3>
+        <p>A local expert is a phone call away for the entire length of your journey.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-img">
+        <img src="images/meshack-mwash-AW7ZILQ57bM-unsplash.jpg" alt="Trekkers on the mountain at sunrise">
+      </div>
+      <div>
+        <div class="eyebrow">Our story</div>
+        <h2>Born in Nairobi.<br>Rooted in friendship.</h2>
+        <p>Rafiki means “friend” in Swahili. We started as a small team of local guides who wanted visitors to experience East Africa the way we do — not as tourists, but as welcomed guests.</p>
+        <p>Today we design private and small-group journeys across Kenya, Tanzania and Uganda, combining wildlife, culture, landscapes and the quiet moments that stay with you long after the trip ends.</p>
+        <div class="about-stats">
+          <div><strong>12+</strong><span>Years guiding</span></div>
+          <div><strong>1,800+</strong><span>Happy travelers</span></div>
+          <div><strong>3</strong><span>Countries covered</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="destinations" id="destinations">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Three countries,<br>one horizon</h2>
+      <p>Every destination links to the tours built around it.</p>
+    </div>
+    <div class="dest-grid">
+      <div class="dest-card">
+        <img src="images/pexels-hub-jacqu-750015482-35283497.jpg" alt="Giraffe in Kenya savanna">
+        <div class="dest-scrim"></div>
+        <div class="dest-label">
+          <div class="eyebrow">1.5°S 35.1°E</div>
+          <h3>Kenya</h3>
+        </div>
+      </div>
+      <div class="dest-card">
+        <img src="images/pexels-jairos-adventure-1635095-10222036.jpg" alt="Serengeti National Park entrance">
+        <div class="dest-scrim"></div>
+        <div class="dest-label">
+          <div class="eyebrow">2.3°S 34.8°E</div>
+          <h3>Tanzania</h3>
+        </div>
+      </div>
+      <div class="dest-card">
+        <img src="images/dwayne-joe-VDgH4OennoQ-unsplash.jpg" alt="Waterfall in Uganda rainforest">
+        <div class="dest-scrim"></div>
+        <div class="dest-label">
+          <div class="eyebrow">0.3°N 32.6°E</div>
+          <h3>Uganda</h3>
+        </div>
+      </div>
+    </div>
+
+    <div id="safari-map" aria-label="Interactive map of East African destinations"></div>
+    <p style="text-align:center;font-size:13px;opacity:0.55;margin-top:14px;font-family:var(--font-mono)">Click any marker to explore destinations &amp; tours</p>
+
+  </div>
+</section>
+
+<section class="tours" id="tours">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Featured tours</h2>
+      <p>Six ways to begin. Every trip is built to adjust around you.</p>
+    </div>
+    <div class="tour-grid">
+
+      <div class="tour-card">
+        <div class="tour-img">
+          <img src="images/pexels-gerbert-voortman-157989162-10740862.jpg" alt="Safari vehicle with elephants">
+          <span class="tour-tag">Luxury</span>
+        </div>
+        <div class="tour-body">
+          <span class="tour-loc">Maasai Mara, Kenya</span>
+          <h3>Luxury Mara safari</h3>
+          <div class="tour-meta"><span>5 days</span><span>★★★★★</span></div>
+          <div class="tour-foot">
+            <div class="tour-price">$2,450 <small>/ person</small></div>
+            <a href="tour-mara.html" class="tour-link" target="_blank">View details →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tour-card">
+        <div class="tour-img">
+          <img src="images/bonface-pwit6HBpVZ0-unsplash.jpg" alt="Snowy peaks of Mount Kenya">
+          <span class="tour-tag">Adventure</span>
+        </div>
+        <div class="tour-body">
+          <span class="tour-loc">Mount Kenya, Kenya</span>
+          <h3>Mount Kenya summit trek</h3>
+          <div class="tour-meta"><span>4 days</span><span>★★★★★</span></div>
+          <div class="tour-foot">
+            <div class="tour-price">$980 <small>/ person</small></div>
+            <a href="tour-kenya-trek.html" class="tour-link" target="_blank">View details →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tour-card">
+        <div class="tour-img">
+          <img src="images/pexels-josh_-dago__-377312171-35889770.jpg" alt="Maasai on Diani Beach">
+          <span class="tour-tag">Beach</span>
+        </div>
+        <div class="tour-body">
+          <span class="tour-loc">Diani Beach, Kenya</span>
+          <h3>Diani coastal escape</h3>
+          <div class="tour-meta"><span>6 days</span><span>★★★★☆</span></div>
+          <div class="tour-foot">
+            <div class="tour-price">$1,320 <small>/ person</small></div>
+            <a href="tour-diani.html" class="tour-link" target="_blank">View details →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tour-card">
+        <div class="tour-img">
+          <img src="images/pexels-bgbennett-20095157.jpg" alt="Hippo on the plains">
+          <span class="tour-tag">Wildlife</span>
+        </div>
+        <div class="tour-body">
+          <span class="tour-loc">Lake Nakuru, Kenya</span>
+          <h3>Lake Nakuru birding trail</h3>
+          <div class="tour-meta"><span>2 days</span><span>★★★★★</span></div>
+          <div class="tour-foot">
+            <div class="tour-price">$410 <small>/ person</small></div>
+            <a href="tour-nakuru.html" class="tour-link" target="_blank">View details →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tour-card">
+        <div class="tour-img">
+          <img src="images/pexels-laukevtravel-26924193.jpg" alt="Cheetah watching safari vehicles">
+          <span class="tour-tag">Wildlife</span>
+        </div>
+        <div class="tour-body">
+          <span class="tour-loc">Maasai Mara, Kenya</span>
+          <h3>Big Cat photographic safari</h3>
+          <div class="tour-meta"><span>4 days</span><span>★★★★★</span></div>
+          <div class="tour-foot">
+            <div class="tour-price">$1,890 <small>/ person</small></div>
+            <a href="tour-bigcat.html" class="tour-link" target="_blank">View details →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tour-card">
+        <div class="tour-img">
+          <img src="images/michael-odida-RANZo8EoEpg-unsplash.jpg" alt="Trekkers in alpine vegetation">
+          <span class="tour-tag">Adventure</span>
+        </div>
+        <div class="tour-body">
+          <span class="tour-loc">Bwindi / Mount Kenya</span>
+          <h3>Highland trek & gorilla option</h3>
+          <div class="tour-meta"><span>5–7 days</span><span>★★★★★</span></div>
+          <div class="tour-foot">
+            <div class="tour-price">$1,750 <small>/ person</small></div>
+            <a href="tour-highland.html" class="tour-link" target="_blank">View details →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 style="color:var(--ivory);">Word from<br>the field</h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>"Our Kenyan safari exceeded every expectation we had."</p>
+        <div class="who">— L. Bennett, Maasai Mara</div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>"Our guide knew hidden places we never would have found."</p>
+        <div class="who">— T. Osei, Serengeti</div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>"Professional and warm from arrival until departure."</p>
+        <div class="who">— M. Ruiz, Diani Beach</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blog">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>From the journal</h2>
+      <p>Field notes, guides, and packing lists.</p>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <img src="images/david-clode-Cgsbu95aG9U-unsplash.jpg" alt="Hot air balloons at dawn">
+        <div class="eyebrow">TRAVEL TIPS</div>
+        <h3>The best time to visit Kenya, month by month</h3>
+      </div>
+      <div class="blog-card">
+        <img src="images/pexels-christophe-b-353671055-14525300.jpg" alt="Lioness resting on rock">
+        <div class="eyebrow">WILDLIFE</div>
+        <h3>A field guide to the Great Migration</h3>
+      </div>
+      <div class="blog-card">
+        <img src="images/david-clode-Hv4cyj2UJEc-unsplash.jpg" alt="Hot air balloon over the trees">
+        <div class="eyebrow">ADVENTURE</div>
+        <h3>10 hidden gems across East Africa</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip" id="contact">
+  <div class="wrap">
+    <h2>Your journey starts with a conversation.</h2>
+    <p>Tell us where you’re dreaming of, and a local expert will build the rest.</p>
+    <div class="cta-actions">
+      <a href="https://wa.me/254725569717" class="btn btn-whatsapp" target="_blank" rel="noopener">WhatsApp us</a>
+      <a href="mailto:rafikitours@gmail.com" class="btn btn-outline">Email us</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">
+          <img src="images/rafiki-safaris-logo.png" alt="Rafiki Safaris">
+          Rafiki Safaris
+        </div>
+        <p style="max-width:260px; opacity:0.85; margin-top:8px;">Where every journey begins with friendship.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="#">Home</a>
+        <a href="tours.html">Tours</a>
+      <a href="hiking.html">Hiking</a>
+        <a href="about.html">About</a>
+        <a href="index.html#destinations">Destinations</a>
+      <a href="tours.html">Tours</a>
+      <a href="hiking.html">Hiking</a>
+      <a href="about.html">About</a>
+      <a href="blog.html">Journal</a>
+      <a href="contact.html">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <a href="mailto:rafikitours@gmail.com">rafikitours@gmail.com</a>
+        <a href="tel:+254725569717">+254 725 569 717</a>
+        <a href="https://wa.me/254725569717" target="_blank" rel="noopener">WhatsApp us</a>
+      </div>
+      <div class="foot-col">
+        <h4>Follow</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">TikTok</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Rafiki Safaris, Nairobi, Kenya</span>
+      <span>Privacy · Terms</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/254725569717" class="float-wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  // Mobile menu
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const closeBtn = document.getElementById('closeMenu');
+  hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
+  closeBtn.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  function closeMobile(){ mobileMenu.classList.remove('open'); }
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 40);
+  });
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Center roughly on East Africa
+  const map = L.map('safari-map', {
+    scrollWheelZoom: false,
+    dragging: !L.Browser.mobile
+  }).setView([-1.5, 35.5], 6);
+
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; OpenStreetMap &copy; CARTO',
+    maxZoom: 18
+  }).addTo(map);
+
+  // Custom ochre marker icon
+  const ochreIcon = L.divIcon({
+    className: 'custom-marker',
+    html: `<div style="
+      width:18px;height:18px;background:#C97A2B;border:3px solid #EDE6D6;
+      border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,0.35);
+    "></div>`,
+    iconSize: [18, 18],
+    iconAnchor: [9, 9],
+    popupAnchor: [0, -12]
+  });
+
+  const markers = [
+    {
+      coords: [-1.286389, 36.817223],
+      title: 'Nairobi',
+      desc: 'Our base · Gateway to all safaris',
+      link: 'about.html',
+      linkText: 'About us →'
+    },
+    {
+      coords: [-1.4061, 35.0117],
+      title: 'Maasai Mara',
+      desc: 'Big cats · Great Migration · Luxury camps',
+      link: 'tour-mara.html',
+      linkText: 'Luxury Mara safari →'
+    },
+    {
+      coords: [-0.1521, 37.3084],
+      title: 'Mount Kenya',
+      desc: 'Summit trek · Alpine landscapes',
+      link: 'tour-kenya-trek.html',
+      linkText: 'Mount Kenya trek →'
+    },
+    {
+      coords: [-4.2794, 39.5947],
+      title: 'Diani Beach',
+      desc: 'White sand · Indian Ocean · Coastal culture',
+      link: 'tour-diani.html',
+      linkText: 'Diani escape →'
+    },
+    {
+      coords: [-0.3667, 36.0833],
+      title: 'Lake Nakuru',
+      desc: 'Birds · Rhinos · Soda lake',
+      link: 'tour-nakuru.html',
+      linkText: 'Nakuru birding →'
+    },
+    {
+      coords: [-2.3333, 34.8333],
+      title: 'Serengeti',
+      desc: 'Tanzania · Endless plains · Migration',
+      link: 'tours.html',
+      linkText: 'View all tours →'
+    },
+    {
+      coords: [-1.0586, 29.6450],
+      title: 'Bwindi Forest',
+      desc: 'Uganda · Mountain gorillas',
+      link: 'tour-highland.html',
+      linkText: 'Highland & gorilla →'
+    },
+    {
+      coords: [-1.4000, 36.6400],
+      title: 'Ngong Hills',
+      desc: 'Ridge hike · Rift Valley views · Day trip from Nairobi',
+      link: 'tour-kenya-trek.html',
+      linkText: 'Hiking options →'
+    },
+    {
+      coords: [-0.9150, 36.4560],
+      title: 'Mt Longonot',
+      desc: 'Crater rim hike · Hell\'s Gate area',
+      link: 'tour-kenya-trek.html',
+      linkText: 'Hiking options →'
+    }
+  ];
+
+  markers.forEach(m => {
+    const popup = `
+      <div class="map-popup">
+        <h4>${m.title}</h4>
+        <p>${m.desc}</p>
+        <a href="${m.link}">${m.linkText}</a>
+      </div>`;
+    L.marker(m.coords, {icon: ochreIcon})
+      .addTo(map)
+      .bindPopup(popup);
+  });
+
+  // Enable scroll zoom only after user clicks the map
+  map.on('click', function() {
+    map.scrollWheelZoom.enable();
+  });
+});
+</script>
+
+</body>
+</html>

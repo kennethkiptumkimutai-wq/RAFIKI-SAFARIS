@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tours & Safaris — Rafiki Safaris</title>
+<meta name="description" content="Browse luxury and adventure safaris in Kenya, Tanzania and Uganda. Custom itineraries available.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--dusk:#14181F;--ochre:#C97A2B;--ochre-light:#E3A45B;--acacia:#5B6B4F;--clay:#9C5B3C;--ivory:#EDE6D6;--ivory-dim:#B9B2A2;--charcoal:#21241F;--paper:#F6F2E9;--line-dark:rgba(33,36,31,0.12);--font-display:'Fraunces',serif;--font-body:'Work Sans',sans-serif;--font-mono:'Space Mono',monospace;}
+  *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{background:var(--paper);color:var(--charcoal);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased}img{display:block;max-width:100%;height:auto}a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+  .eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:'';width:16px;height:1px;background:currentColor;opacity:.6}
+  h1,h2,h3{font-family:var(--font-display);font-weight:500;line-height:1.08}
+  .btn{font-family:var(--font-body);font-weight:500;font-size:14px;padding:14px 28px;border-radius:2px;display:inline-flex;align-items:center;gap:10px;cursor:pointer;border:1px solid transparent;transition:all .25s}
+  .btn-solid{background:var(--ochre);color:var(--dusk)}.btn-solid:hover{background:var(--ochre-light)}
+  .btn-outline{border-color:rgba(237,230,214,.5);color:var(--ivory)}.btn-outline:hover{border-color:var(--ivory);background:rgba(237,230,214,.08)}
+  .btn-whatsapp{background:#25D366;color:#fff}.btn-whatsapp:hover{background:#1ebe57}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(20,24,31,.96);padding:18px 0}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between}
+  .logo{font-family:var(--font-display);font-size:20px;color:var(--ivory);font-weight:600;display:flex;align-items:center;gap:12px}
+  .logo span{color:var(--ochre-light)}
+  .logo-badge{background:var(--paper);border-radius:50%;width:44px;height:44px;padding:3px;display:flex;align-items:center;justify-content:center}
+  .logo-badge img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+  .nav-links{display:flex;gap:32px;font-size:14px;color:var(--ivory-dim)}.nav-links a:hover{color:var(--ivory)}
+  .nav-actions{display:flex;gap:12px}
+  .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:6px;cursor:pointer}
+  .hamburger span{display:block;width:22px;height:2px;background:var(--ivory)}
+  .mobile-menu{display:none;position:fixed;inset:0;background:var(--dusk);z-index:99;flex-direction:column;justify-content:center;align-items:center;gap:28px}
+  .mobile-menu.open{display:flex}.mobile-menu a{color:var(--ivory);font-size:22px;font-family:var(--font-display)}
+  .mobile-menu .close-btn{position:absolute;top:24px;right:24px;background:none;border:none;color:var(--ivory);font-size:28px;cursor:pointer}
+  .page-hero{background:var(--dusk);color:var(--ivory);padding:140px 0 70px;text-align:center}
+  .page-hero .eyebrow{justify-content:center;color:var(--ochre-light);margin-bottom:16px}
+  .page-hero h1{font-size:clamp(36px,5vw,52px);margin-bottom:14px}
+  .page-hero p{color:var(--ivory-dim);max-width:480px;margin:0 auto}
+  section{padding:80px 0}
+  .tour-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .tour-card{border:1px solid var(--line-dark);background:#fff;transition:box-shadow .25s}
+  .tour-card:hover{box-shadow:0 12px 32px rgba(33,36,31,.08)}
+  .tour-img{position:relative;aspect-ratio:4/3;overflow:hidden}
+  .tour-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .tour-card:hover .tour-img img{transform:scale(1.04)}
+  .tour-tag{position:absolute;top:12px;left:12px;background:var(--paper);color:var(--clay);font-family:var(--font-mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;padding:5px 9px}
+  .tour-body{padding:20px 22px 22px}
+  .tour-loc{font-family:var(--font-mono);font-size:11px;color:var(--acacia);margin-bottom:8px;display:block}
+  .tour-body h3{font-size:18px;margin-bottom:10px}
+  .tour-meta{display:flex;justify-content:space-between;font-size:13px;opacity:.7;margin-bottom:16px}
+  .tour-foot{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--line-dark)}
+  .tour-price{font-family:var(--font-display);font-size:18px}
+  .tour-price small{font-family:var(--font-body);font-size:12px;opacity:.55}
+  .tour-link{font-size:13px;font-weight:500;color:var(--clay)}
+  .cta-box{background:var(--dusk);color:var(--ivory);padding:50px;text-align:center;border-radius:2px;margin-top:50px}
+  .cta-box h2{font-size:28px;margin-bottom:12px}
+  .cta-box p{color:var(--ivory-dim);margin-bottom:24px}
+  footer{background:var(--charcoal);color:var(--ivory-dim);padding:60px 0 24px;font-size:14px}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:36px;padding-bottom:40px;border-bottom:1px solid rgba(237,230,214,.1)}
+  .foot-logo{font-family:var(--font-display);font-size:20px;color:var(--ivory);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+  .foot-logo img{width:40px;height:40px;object-fit:contain;border-radius:50%;background:var(--paper);padding:2px}
+  .foot-col h4{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ivory);margin-bottom:14px}
+  .foot-col a{display:block;color:var(--ivory-dim);margin-bottom:9px}.foot-col a:hover{color:var(--ochre-light)}
+  .foot-bottom{display:flex;justify-content:space-between;padding-top:20px;font-size:12.5px;opacity:.55;flex-wrap:wrap;gap:10px}
+  .float-wa{position:fixed;bottom:24px;right:24px;z-index:90;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(37,211,102,.4)}
+  .float-wa svg{width:28px;height:28px}
+  @media(max-width:900px){.wrap{padding:0 20px}.nav-links,.nav-actions .btn{display:none}.hamburger{display:flex}.tour-grid,.foot-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a href="index.html" class="logo"><div class="logo-badge"><img src="images/rafiki-safaris-logo.png" alt="Rafiki Safaris"></div>Rafiki <span>Safaris</span></a>
+    <div class="nav-links">
+      <a href="index.html#destinations">Destinations</a>
+      <a href="tours.html">Tours</a>
+      <a href="hiking.html">Hiking</a>
+      <a href="about.html">About</a>
+      <a href="blog.html">Journal</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://wa.me/254725569717" class="btn btn-outline" style="padding:9px 18px" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="contact.html" class="btn btn-solid" style="padding:9px 18px">Book now</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-btn" id="closeMenu">×</button>
+  <a href="index.html" onclick="closeMobile()">Home</a>
+  <a href="tours.html" onclick="closeMobile()">Tours</a>
+  <a href="hiking.html" onclick="closeMobile()">Hiking</a>
+  <a href="about.html" onclick="closeMobile()">About</a>
+  <a href="blog.html" onclick="closeMobile()">Journal</a>
+  <a href="contact.html" onclick="closeMobile()">Contact</a>
+  <a href="https://wa.me/254725569717" class="btn btn-whatsapp" target="_blank" rel="noopener">Chat on WhatsApp</a>
+</div>
+
+<header class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow">All journeys</div>
+    <h1>Featured tours</h1>
+    <p>Every itinerary can be adjusted. Tell us your dates, group size and interests and we’ll shape the perfect route.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="tour-grid">
+      <div class="tour-card">
+        <div class="tour-img">
+          <img src="images/pexels-gerbert-voortman-157989162-10740862.jpg" alt="Luxury Mara safari">
+          <span class="tour-tag">Luxury</span>
+        </div>
+        <div class="tour-body">
+          <span class="tour-loc">Maasai Mara, Kenya</span>
+          <h3>Luxury Mara safari</h3>
+          <div class="tour-meta"><span>5 days</span><span>★★★★★</span></div>
+          <div class="tour-foot">
+            <div class="tour-price">$2,450 <small>/ person</small></div>
+            <a href="tour-mara.html" class="tour-link">View details →</a>
+          </div>
+        </div>
+      </div>
+      <div class="tour-card">
+        <div class="tour-img">
+          <img src="images/bonface-pwit6HBpVZ0-unsplash.jpg" alt="Mount Kenya trek">
+          <span class="tour-tag">Adventure</span>
+        </div>
+        <div class="tour-body">
+          <span class="tour-loc">Mount Kenya, Kenya</span>
+          <h3>Mount Kenya summit trek</h3>
+          <div class="tour-meta"><span>4 days</span><span>★★★★★</span></div>
+          <div class="tour-foot">
+            <div class="tour-price">$980 <small>/ person</small></div>
+            <a href="tour-kenya-trek.html" class="tour-link" target="_blank">View details →</a>
+          </div>
+        </div>
+      </div>
+      <div class="tour-card">
+        <div class="tour-img">
+          <img src="images/pexels-josh_-dago__-377312171-35889770.jpg" alt="Diani Beach">
+          <span class="tour-tag">Beach</span>
+        </div>
+        <div class="tour-body">
+          <span class="tour-loc">Diani Beach, Kenya</span>
+          <h3>Diani coastal escape</h3>
+          <div class="tour-meta"><span>6 days</span><span>★★★★☆</span></div>
+          <div class="tour-foot">
+            <div class="tour-price">$1,320 <small>/ person</small></div>
+            <a href="tour-diani.html" class="tour-link" target="_blank">View details →</a>
+          </div>
+        </div>
+      </div>
+      <div class="tour-card">
+        <div class="tour-img">
+          <img src="images/pexels-bgbennett-20095157.jpg" alt="Lake Nakuru">
+          <span class="tour-tag">Wildlife</span>
+        </div>
+        <div class="tour-body">
+          <span class="tour-loc">Lake Nakuru, Kenya</span>
+          <h3>Lake Nakuru birding trail</h3>
+          <div class="tour-meta"><span>2 days</span><span>★★★★★</span></div>
+          <div class="tour-foot">
+            <div class="tour-price">$410 <small>/ person</small></div>
+            <a href="tour-nakuru.html" class="tour-link" target="_blank">View details →</a>
+          </div>
+        </div>
+      </div>
+      <div class="tour-card">
+        <div class="tour-img">
+          <img src="images/pexels-laukevtravel-26924193.jpg" alt="Big Cat safari">
+          <span class="tour-tag">Wildlife</span>
+        </div>
+        <div class="tour-body">
+          <span class="tour-loc">Maasai Mara, Kenya</span>
+          <h3>Big Cat photographic safari</h3>
+          <div class="tour-meta"><span>4 days</span><span>★★★★★</span></div>
+          <div class="tour-foot">
+            <div class="tour-price">$1,890 <small>/ person</small></div>
+            <a href="tour-bigcat.html" class="tour-link" target="_blank">View details →</a>
+          </div>
+        </div>
+      </div>
+      <div class="tour-card">
+        <div class="tour-img">
+          <img src="images/michael-odida-RANZo8EoEpg-unsplash.jpg" alt="Highland trek">
+          <span class="tour-tag">Adventure</span>
+        </div>
+        <div class="tour-body">
+          <span class="tour-loc">Bwindi / Mount Kenya</span>
+          <h3>Highland trek & gorilla option</h3>
+          <div class="tour-meta"><span>5–7 days</span><span>★★★★★</span></div>
+          <div class="tour-foot">
+            <div class="tour-price">$1,750 <small>/ person</small></div>
+            <a href="tour-highland.html" class="tour-link" target="_blank">View details →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <h2>Don’t see exactly what you want?</h2>
+      <p>We design custom itineraries every week. Tell us your dream trip and we’ll build it.</p>
+      <a href="contact.html" class="btn btn-solid">Request a custom quote</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo"><img src="images/rafiki-safaris-logo.png" alt="Rafiki Safaris"> Rafiki Safaris</div>
+        <p style="max-width:260px;opacity:.85;margin-top:8px">Where every journey begins with friendship.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="index.html">Home</a>
+        <a href="tours.html">Tours</a>
+      <a href="hiking.html">Hiking</a>
+        <a href="about.html">About</a>
+        <a href="blog.html">Journal</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <a href="mailto:rafikitours@gmail.com">rafikitours@gmail.com</a>
+        <a href="tel:+254725569717">+254 725 569 717</a>
+        <a href="https://wa.me/254725569717" target="_blank" rel="noopener">WhatsApp us</a>
+      </div>
+      <div class="foot-col">
+        <h4>Follow</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">TikTok</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Rafiki Safaris, Nairobi, Kenya</span>
+      <span>Privacy · Terms</span>
+    </div>
+  </div>
+</footer>
+<a href="https://wa.me/254725569717" class="float-wa" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+<script>
+  const hamburger=document.getElementById('hamburger'),mobileMenu=document.getElementById('mobileMenu'),closeBtn=document.getElementById('closeMenu');
+  hamburger.addEventListener('click',()=>mobileMenu.classList.add('open'));
+  closeBtn.addEventListener('click',()=>mobileMenu.classList.remove('open'));
+  function closeMobile(){mobileMenu.classList.remove('open')}
+</script>
+</body>
+</html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hiking Trails & Networks — Rafiki Safaris</title>
+<meta name="description" content="Mount Kenya routes, Ngong Hills, Longonot, Aberdares, Bwindi forest trails and more. Guided hiking with Rafiki Safaris.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  :root{--dusk:#14181F;--ochre:#C97A2B;--ochre-light:#E3A45B;--acacia:#5B6B4F;--clay:#9C5B3C;--ivory:#EDE6D6;--ivory-dim:#B9B2A2;--charcoal:#21241F;--paper:#F6F2E9;--line-dark:rgba(33,36,31,0.12);--font-display:'Fraunces',serif;--font-body:'Work Sans',sans-serif;--font-mono:'Space Mono',monospace;}
+  *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{background:var(--paper);color:var(--charcoal);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased}img{display:block;max-width:100%;height:auto}a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+  .eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:'';width:16px;height:1px;background:currentColor;opacity:.6}
+  h1,h2,h3{font-family:var(--font-display);font-weight:500;line-height:1.08}
+  .btn{font-family:var(--font-body);font-weight:500;font-size:14px;padding:14px 28px;border-radius:2px;display:inline-flex;align-items:center;gap:10px;cursor:pointer;border:1px solid transparent;transition:all .25s}
+  .btn-solid{background:var(--ochre);color:var(--dusk)}.btn-solid:hover{background:var(--ochre-light)}
+  .btn-outline{border-color:rgba(237,230,214,.5);color:var(--ivory)}.btn-outline:hover{border-color:var(--ivory);background:rgba(237,230,214,.08)}
+  .btn-whatsapp{background:#25D366;color:#fff}.btn-whatsapp:hover{background:#1ebe57}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(20,24,31,.96);padding:18px 0}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between}
+  .logo{font-family:var(--font-display);font-size:20px;color:var(--ivory);font-weight:600;display:flex;align-items:center;gap:12px}
+  .logo span{color:var(--ochre-light)}
+  .logo-badge{background:var(--paper);border-radius:50%;width:44px;height:44px;padding:3px;display:flex;align-items:center;justify-content:center}
+  .logo-badge img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+  .nav-links{display:flex;gap:28px;font-size:14px;color:var(--ivory-dim)}.nav-links a:hover{color:var(--ivory)}
+  .nav-actions{display:flex;gap:12px}
+  .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:6px;cursor:pointer}
+  .hamburger span{display:block;width:22px;height:2px;background:var(--ivory)}
+  .mobile-menu{display:none;position:fixed;inset:0;background:var(--dusk);z-index:99;flex-direction:column;justify-content:center;align-items:center;gap:28px}
+  .mobile-menu.open{display:flex}.mobile-menu a{color:var(--ivory);font-size:22px;font-family:var(--font-display)}
+  .mobile-menu .close-btn{position:absolute;top:24px;right:24px;background:none;border:none;color:var(--ivory);font-size:28px;cursor:pointer}
+  .page-hero{background:var(--dusk);color:var(--ivory);padding:140px 0 70px;text-align:center}
+  .page-hero .eyebrow{justify-content:center;color:var(--ochre-light);margin-bottom:16px}
+  .page-hero h1{font-size:clamp(34px,5vw,50px);margin-bottom:14px}
+  .page-hero p{color:var(--ivory-dim);max-width:520px;margin:0 auto;font-size:16px}
+  section{padding:70px 0}
+  .section-head{margin-bottom:36px}
+  .section-head h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}
+  .section-head p{opacity:.65;max-width:480px}
+  .trail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .trail-card{background:#fff;border:1px solid var(--line-dark);padding:26px 28px;transition:box-shadow .25s}
+  .trail-card:hover{box-shadow:0 10px 28px rgba(33,36,31,.07)}
+  .trail-card .tag{font-family:var(--font-mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--clay);margin-bottom:10px}
+  .trail-card h3{font-size:19px;margin-bottom:8px}
+  .trail-card .meta{font-size:13px;opacity:.6;margin-bottom:12px}
+  .trail-card p{font-size:14.5px;opacity:.78;margin-bottom:14px}
+  .trail-card a{font-size:13px;font-weight:500;color:var(--clay)}
+  #trails-map{height:460px;width:100%;border-radius:2px;margin-top:20px;box-shadow:0 8px 28px rgba(20,24,31,.1)}
+  .map-note{text-align:center;font-size:12.5px;opacity:.55;margin-top:12px;font-family:var(--font-mono)}
+  .cta-box{background:var(--dusk);color:var(--ivory);padding:48px;text-align:center;border-radius:2px;margin-top:50px}
+  .cta-box h2{font-size:26px;margin-bottom:12px}
+  .cta-box p{color:var(--ivory-dim);margin-bottom:24px}
+  footer{background:var(--charcoal);color:var(--ivory-dim);padding:60px 0 24px;font-size:14px}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:36px;padding-bottom:40px;border-bottom:1px solid rgba(237,230,214,.1)}
+  .foot-logo{font-family:var(--font-display);font-size:20px;color:var(--ivory);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+  .foot-logo img{width:40px;height:40px;object-fit:contain;border-radius:50%;background:var(--paper);padding:2px}
+  .foot-col h4{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ivory);margin-bottom:14px}
+  .foot-col a{display:block;color:var(--ivory-dim);margin-bottom:9px}.foot-col a:hover{color:var(--ochre-light)}
+  .foot-bottom{display:flex;justify-content:space-between;padding-top:20px;font-size:12.5px;opacity:.55;flex-wrap:wrap;gap:10px}
+  .float-wa{position:fixed;bottom:24px;right:24px;z-index:90;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(37,211,102,.4)}
+  .float-wa svg{width:28px;height:28px}
+  .leaflet-popup-content-wrapper{border-radius:2px;font-family:var(--font-body)}
+  .map-popup h4{font-family:var(--font-display);font-size:16px;margin:0 0 5px}
+  .map-popup p{font-size:12.5px;color:#5B6B4F;margin:0 0 8px}
+  .map-popup a{font-size:12.5px;font-weight:500;color:#9C5B3C}
+  @media(max-width:900px){.wrap{padding:0 20px}.nav-links,.nav-actions .btn{display:none}.hamburger{display:flex}.trail-grid,.foot-grid{grid-template-columns:1fr}#trails-map{height:360px}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a href="index.html" class="logo"><div class="logo-badge"><img src="images/rafiki-safaris-logo.png" alt="Rafiki Safaris"></div>Rafiki <span>Safaris</span></a>
+    <div class="nav-links">
+      <a href="index.html#destinations">Destinations</a>
+      <a href="tours.html">Tours</a>
+      <a href="hiking.html">Hiking</a>
+      <a href="about.html">About</a>
+      <a href="blog.html">Journal</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://wa.me/254725569717" class="btn btn-outline" style="padding:9px 18px" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="contact.html" class="btn btn-solid" style="padding:9px 18px">Book now</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-btn" id="closeMenu">×</button>
+  <a href="index.html" onclick="closeMobile()">Home</a>
+  <a href="tours.html" onclick="closeMobile()">Tours</a>
+  <a href="hiking.html" onclick="closeMobile()">Hiking</a>
+  <a href="about.html" onclick="closeMobile()">About</a>
+  <a href="blog.html" onclick="closeMobile()">Journal</a>
+  <a href="contact.html" onclick="closeMobile()">Contact</a>
+  <a href="https://wa.me/254725569717" class="btn btn-whatsapp" target="_blank" rel="noopener">Chat on WhatsApp</a>
+</div>
+
+<header class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow">On foot</div>
+    <h1>Hiking trail networks</h1>
+    <p>From the high peaks of Mount Kenya to quiet forest walks near Nairobi and the trails of Bwindi — explore East Africa on foot with local guides.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Mount Kenya trail network</h2>
+      <p>Three main approaches to Point Lenana (4,985 m). We most often run the Sirimon–Chogoria traverse.</p>
+    </div>
+    <div class="trail-grid">
+      <div class="trail-card">
+        <div class="tag">North-west · Best ascent</div>
+        <h3>Sirimon Route</h3>
+        <div class="meta">4–5 days · Moderate · Gate ~2,650 m</div>
+        <p>Gradual gradient, drier conditions, excellent acclimatisation. Camps at Old Moses and Shipton’s. Ideal for first-time high-altitude trekkers.</p>
+        <a href="tour-kenya-trek.html">Full Mount Kenya trek →</a>
+      </div>
+      <div class="trail-card">
+        <div class="tag">East · Most scenic</div>
+        <h3>Chogoria Route</h3>
+        <div class="meta">4–5 days · Moderate–challenging</div>
+        <p>Gorges Valley, Lake Michaelson, Lake Ellis, Hall Tarns and dramatic cliffs. Best used as the descent after a Sirimon ascent.</p>
+        <a href="tour-kenya-trek.html">View itinerary →</a>
+      </div>
+      <div class="trail-card">
+        <div class="tag">West · Fastest</div>
+        <h3>Naro Moru Route</h3>
+        <div class="meta">3–4 days · Steeper · Includes Vertical Bog</div>
+        <p>Most direct approach. Good when time is short and you are already acclimatised. Higher altitude-sickness risk due to faster gain.</p>
+        <a href="tour-kenya-trek.html">Details →</a>
+      </div>
+      <div class="trail-card">
+        <div class="tag">Recommended combo</div>
+        <h3>Sirimon ↑ / Chogoria ↓</h3>
+        <div class="meta">5–6 days · Best overall experience</div>
+        <p>Gentle ascent for acclimatisation, then the most beautiful scenery on the way down. The classic full Mount Kenya experience we recommend most often.</p>
+        <a href="tour-kenya-trek.html">Book this traverse →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff;border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark)">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Day hikes near Nairobi & the Rift</h2>
+      <p>Perfect as pre- or post-safari add-ons or standalone day trips from the city.</p>
+    </div>
+    <div class="trail-grid">
+      <div class="trail-card">
+        <div class="tag">Iconic ridge</div>
+        <h3>Ngong Hills</h3>
+        <div class="meta">~25 km from Nairobi · Moderate · 5–6 hrs</div>
+        <p>Seven rolling hills with panoramic views of Nairobi and the Great Rift Valley. One of the most popular day hikes near the city.</p>
+      </div>
+      <div class="trail-card">
+        <div class="tag">Volcano crater</div>
+        <h3>Mount Longonot</h3>
+        <div class="meta">~70 km from Nairobi · Challenging · 3–4 hrs</div>
+        <p>Steep climb through forest to the rim of a dormant volcano. Sweeping views of the Rift Valley and Lake Naivasha.</p>
+      </div>
+      <div class="trail-card">
+        <div class="tag">City forest</div>
+        <h3>Karura Forest</h3>
+        <div class="meta">10 km from CBD · Easy · 1–3 hrs</div>
+        <p>Waterfalls, caves, shaded paths and good birdlife. Ideal for families or a gentle morning walk.</p>
+      </div>
+      <div class="trail-card">
+        <div class="tag">Aberdares</div>
+        <h3>Elephant Hill & Table Mountain</h3>
+        <div class="meta">Aberdare National Park · Moderate–challenging</div>
+        <p>Quieter mountain day hikes with excellent views. Requires park entry and usually a guide.</p>
+      </div>
+      <div class="trail-card">
+        <div class="tag">Forest & waterfalls</div>
+        <h3>Kereita Forest</h3>
+        <div class="meta">~60 km from Nairobi · Moderate</div>
+        <p>Trails, caves, waterfalls and optional ziplining. Good for groups wanting a mix of hiking and adventure.</p>
+      </div>
+      <div class="trail-card">
+        <div class="tag">Mountain day hike</div>
+        <h3>Ol Donyo Sabuk</h3>
+        <div class="meta">~70 km from Nairobi · Moderate</div>
+        <p>Summit hike with wide views. Chance of seeing buffalo; guide recommended.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Bwindi forest trails (Uganda)</h2>
+      <p>Beyond the gorilla trek — guided nature walks that do not require a gorilla permit.</p>
+    </div>
+    <div class="trail-grid">
+      <div class="trail-card">
+        <div class="tag">Buhoma sector</div>
+        <h3>Munyaga Waterfall Trail</h3>
+        <div class="meta">~3–4 hrs · Easy–moderate</div>
+        <p>Follows the river through dense forest to cascades. Good chance of monkeys, birds and butterflies.</p>
+      </div>
+      <div class="trail-card">
+        <div class="tag">Ruhija sector</div>
+        <h3>Mubwindi Swamp Trail</h3>
+        <div class="meta">4–5 hrs · Moderate</div>
+        <p>Descends to a swamp rich in birdlife (including Albertine Rift endemics). Special permit sometimes required.</p>
+      </div>
+      <div class="trail-card">
+        <div class="tag">Ruhija</div>
+        <h3>Bamboo Trail to Rwamunyonyi</h3>
+        <div class="meta">~6 hrs · Higher elevation</div>
+        <p>Leads to the highest point in the park (2,607 m) with excellent views on clear days.</p>
+      </div>
+      <div class="trail-card">
+        <div class="tag">Cross-park</div>
+        <h3>Buhoma to Nkuringo</h3>
+        <div class="meta">Full day · Challenging</div>
+        <p>Full traverse of the park through montane forest. A serious but rewarding long hike.</p>
+      </div>
+    </div>
+    <p style="margin-top:24px;font-size:14.5px;opacity:.75">These walks pair well with a gorilla trek on the <a href="tour-highland.html" style="color:var(--clay);font-weight:500">Highland trek & gorilla option</a>.</p>
+  </div>
+</section>
+
+<section style="background:#fff;border-top:1px solid var(--line-dark)">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Trail map</h2>
+      <p>Click any marker for a short description and link.</p>
+    </div>
+    <div id="trails-map"></div>
+    <p class="map-note">Click a marker · Scroll-zoom activates after you interact with the map</p>
+
+    
+    <div style="background:var(--paper);border:1px solid var(--line-dark);padding:22px 26px;margin:30px 0 10px;border-radius:2px">
+      <h3 style="margin:0 0 10px;font-size:17px">Permit handling</h3>
+      <p style="margin:0;font-size:14.5px;opacity:.8">Mount Kenya park entry is processed via KWS eCitizen (usually immediate or same-day after payment). Bwindi gorilla permits must be booked through a licensed operator — confirmation typically takes 1–3 working days after full payment; book 3–6 months ahead for peak season. When you book any trek with Rafiki Safaris we handle the permits, guide registration and logistics for you — see the individual tour pages for full details.</p>
+    </div>
+
+    <div class="cta-box">
+      <h2>Want a custom hiking itinerary?</h2>
+      <p>Tell us your fitness level, available days and interests — we’ll build a route that fits.</p>
+      <a href="https://wa.me/254725569717?text=Hi%2C%20I%27d%20like%20to%20plan%20a%20hiking%20trip" class="btn btn-whatsapp" target="_blank" rel="noopener">WhatsApp us</a>
+      <a href="contact.html" class="btn btn-outline" style="margin-left:10px">Enquiry form</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo"><img src="images/rafiki-safaris-logo.png" alt="Rafiki Safaris"> Rafiki Safaris</div>
+        <p style="max-width:260px;opacity:.85;margin-top:8px">Where every journey begins with friendship.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="index.html">Home</a>
+        <a href="tours.html">Tours</a>
+        <a href="hiking.html">Hiking</a>
+        <a href="about.html">About</a>
+        <a href="blog.html">Journal</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <a href="mailto:rafikitours@gmail.com">rafikitours@gmail.com</a>
+        <a href="tel:+254725569717">+254 725 569 717</a>
+        <a href="https://wa.me/254725569717" target="_blank" rel="noopener">WhatsApp us</a>
+      </div>
+      <div class="foot-col">
+        <h4>Follow</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">TikTok</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Rafiki Safaris, Nairobi, Kenya</span>
+      <span>Privacy · Terms</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/254725569717" class="float-wa" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  const hamburger=document.getElementById('hamburger'),mobileMenu=document.getElementById('mobileMenu'),closeBtn=document.getElementById('closeMenu');
+  hamburger.addEventListener('click',()=>mobileMenu.classList.add('open'));
+  closeBtn.addEventListener('click',()=>mobileMenu.classList.remove('open'));
+  function closeMobile(){mobileMenu.classList.remove('open')}
+
+  document.addEventListener('DOMContentLoaded', function() {
+    const map = L.map('trails-map', {scrollWheelZoom:false}).setView([-0.8, 36.2], 7);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; OpenStreetMap &copy; CARTO', maxZoom: 18
+    }).addTo(map);
+
+    const icon = L.divIcon({
+      className: 'custom-marker',
+      html: '<div style="width:16px;height:16px;background:#C97A2B;border:3px solid #EDE6D6;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.3)"></div>',
+      iconSize:[16,16], iconAnchor:[8,8], popupAnchor:[0,-10]
+    });
+
+    const trails = [
+      {c:[-0.1521,37.3084], t:'Mount Kenya (Sirimon / Chogoria / Naro Moru)', d:'Point Lenana 4,985 m · Main trail network', l:'tour-kenya-trek.html'},
+      {c:[-1.4000,36.6400], t:'Ngong Hills', d:'Ridge walk · Rift Valley views', l:'hiking.html'},
+      {c:[-0.9150,36.4560], t:'Mt Longonot', d:'Crater rim · Challenging day hike', l:'hiking.html'},
+      {c:[-1.25,36.82], t:'Karura Forest', d:'Easy city trails · Waterfalls & caves', l:'hiking.html'},
+      {c:[-0.55,36.70], t:'Aberdares (Elephant Hill area)', d:'Quieter mountain day hikes', l:'hiking.html'},
+      {c:[-1.0586,29.6450], t:'Bwindi Forest Trails', d:'Waterfall, swamp & bamboo walks', l:'tour-highland.html'},
+      {c:[-1.286,36.817], t:'Nairobi base', d:'Gateway for day hikes & longer treks', l:'about.html'}
+    ];
+
+    trails.forEach(m => {
+      L.marker(m.c, {icon:icon}).addTo(map).bindPopup(
+        `<div class="map-popup"><h4>${m.t}</h4><p>${m.d}</p><a href="${m.l}">Learn more →</a></div>`
+      );
+    });
+
+    map.on('click', () => map.scrollWheelZoom.enable());
+  });
+</script>
+</body>
+</html>
+'''
+with open("/home/workdir/artifacts/rafiki-safaris/hiking.html", "w") as f:
+    f.write(content)
+print("Created full hiking.html page")
