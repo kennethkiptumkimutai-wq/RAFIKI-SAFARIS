@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan Your Safari — Rafiki Safaris</title>
+<meta name="description" content="Tell Rafiki Safaris about your dream East African trip and receive a personalized safari proposal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,0..144,500&family=Work+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--dusk:#14181F;--ochre:#C97A2B;--ochre-light:#E3A45B;--acacia:#5B6B4F;--ivory:#EDE6D6;--ivory-dim:#B9B2A2;--charcoal:#21241F;--paper:#F6F2E9;--line:rgba(33,36,31,.14);--display:'Fraunces',serif;--body:'Work Sans',sans-serif;--mono:'Space Mono',monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--charcoal);font-family:var(--body);line-height:1.6}a{text-decoration:none;color:inherit}
+.wrap{max-width:1100px;margin:auto;padding:0 28px}nav{background:var(--dusk);padding:16px 0}nav .wrap{display:flex;align-items:center;justify-content:space-between}.logo{font:600 20px var(--display);color:var(--ivory);display:flex;align-items:center;gap:10px}.logo span{color:var(--ochre-light)}.badge{width:42px;height:42px;border-radius:50%;background:var(--paper);padding:3px}.badge img{width:100%;height:100%;object-fit:contain}.nav{display:flex;gap:24px;color:var(--ivory-dim);font-size:14px}.nav a:hover{color:var(--ivory)}
+.hero{background:var(--dusk);color:var(--ivory);padding:70px 0 85px}.eyebrow{font:12px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ochre-light)}h1,h2{font-family:var(--display);font-weight:500;line-height:1.08}h1{font-size:clamp(38px,6vw,66px);max-width:760px;margin:14px 0}.hero p{max-width:680px;color:var(--ivory-dim);font-size:18px}
+main{padding:60px 0}.grid{display:grid;grid-template-columns:1.35fr .8fr;gap:42px;align-items:start}.card{background:#fff;border:1px solid var(--line);padding:30px;box-shadow:0 12px 35px rgba(20,24,31,.06)}h2{font-size:32px;margin:0 0 22px}label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}.field{margin-bottom:18px}input,select,textarea{width:100%;border:1px solid rgba(33,36,31,.22);background:#fff;padding:13px 14px;border-radius:3px;font:15px var(--body);color:var(--charcoal)}textarea{min-height:130px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid rgba(201,122,43,.28);border-color:var(--ochre)}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.btn{display:inline-flex;justify-content:center;align-items:center;padding:14px 24px;border:0;border-radius:3px;font-weight:600;cursor:pointer;font:600 14px var(--body)}.primary{background:var(--ochre);color:var(--dusk);width:100%}.secondary{background:#25D366;color:#fff;width:100%;margin-top:10px}.small{font-size:13px;color:#666}.side{position:sticky;top:25px}.side ul{padding-left:20px}.side li{margin:10px 0}.contact{border-top:1px solid var(--line);margin-top:25px;padding-top:20px}.contact a{color:#7a4b27}.notice{background:#f2eadb;padding:14px 16px;border-left:3px solid var(--ochre);font-size:13px;margin-top:18px}
+footer{background:var(--dusk);color:var(--ivory);padding:45px 0}footer p{color:var(--ivory-dim);font-size:14px}
+@media(max-width:800px){.nav{display:none}.grid{grid-template-columns:1fr}.side{position:static}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a href="index.html" class="logo"><div class="badge"><img src="images/rafiki-safaris-logo.png" alt="Rafiki Safaris"></div>Rafiki <span>Safaris</span></a>
+<div class="nav"><a href="tours.html">Tours</a><a href="hiking.html">Hiking</a><a href="about.html">About</a><a href="payment.html" title="Make a payment">Payment</a> · <a href="contact.html">Contact</a></div>
+</div></nav>
+<section class="hero"><div class="wrap"><div class="eyebrow">PLAN YOUR JOURNEY</div><h1>Tell us what kind of Africa you want to experience.</h1><p>Share your dates, interests and travel style. Rafiki Safaris can use your enquiry to prepare a personalized itinerary and quotation.</p></div></section>
+<main><div class="wrap"><div class="grid">
+<section class="card">
+<h2>Safari enquiry</h2>
+<form id="bookingForm">
+<div class="two">
+<div class="field"><label for="name">Full name *</label><input id="name" required></div>
+<div class="field"><label for="email">Email *</label><input id="email" type="email" required></div>
+</div>
+<div class="two">
+<div class="field"><label for="phone">WhatsApp / phone *</label><input id="phone" required></div>
+<div class="field"><label for="country">Country of residence</label><input id="country"></div>
+</div>
+<div class="two">
+<div class="field"><label for="travelers">Number of travelers</label><input id="travelers" type="number" min="1" value="2"></div>
+<div class="field"><label for="budget">Approx. budget per person</label><select id="budget"><option value="">Select</option><option>Under USD 500</option><option>USD 500–1,000</option><option>USD 1,000–2,000</option><option>USD 2,000–3,500</option><option>USD 3,500+</option><option>Not sure yet</option></select></div>
+</div>
+<div class="two">
+<div class="field"><label for="start">Preferred start date</label><input id="start" type="date"></div>
+<div class="field"><label for="days">Preferred trip length</label><select id="days"><option value="">Select</option><option>1–3 days</option><option>4–6 days</option><option>7–10 days</option><option>11–14 days</option><option>15+ days</option><option>Flexible</option></select></div>
+</div>
+<div class="field"><label for="interest">What would you like to do?</label><select id="interest"><option>Safari / wildlife</option><option>Beach / coast</option><option>Hiking / trekking</option><option>Birding</option><option>Photography</option><option>Gorilla trekking</option><option>Multi-country East Africa</option><option>Custom trip</option></select></div>
+<div class="field"><label for="message">Tell us more</label><textarea id="message" placeholder="Destinations you have in mind, accommodation style, special occasions, dietary needs, or anything else we should know."></textarea></div>
+<button class="btn primary" type="submit">Send enquiry on WhatsApp</button>
+<button class="btn secondary" type="button" onclick="sendEmail()">Send enquiry by email</button>
+<p class="small">Your enquiry opens WhatsApp or your email app. No payment is taken on this page.</p>
+</form>
+</section>
+<aside class="card side">
+<h2>What happens next?</h2>
+<ul><li>We review your travel dates, interests and group details.</li><li>We suggest a practical itinerary based on your priorities.</li><li>We discuss accommodation, transport and activities.</li><li>We provide a quotation before you make a booking decision.</li></ul>
+<div class="notice"><strong>Important:</strong> Prices can vary by season, accommodation, park fees, permits, group size and itinerary. Confirm the final quotation with Rafiki Safaris before paying.</div>
+<div class="contact"><strong>Rafiki Safaris</strong><br><a href="tel:+254725569717">+254 725 569 717</a><br><a href="mailto:rafikisafaris254@gmail.com">rafikisafaris254@gmail.com</a></div>
+</aside>
+</div></div></main>
+<footer><div class="wrap"><strong>Rafiki Safaris</strong><p>Where every journey begins with friendship.</p></div></footer>
+<script>
+function data(){
+return {name:name.value,email:email.value,phone:phone.value,country:country.value,travelers:travelers.value,budget:budget.value,start:start.value,days:days.value,interest:interest.value,message:message.value}
+}
+function makeText(d){
+return `Hello Rafiki Safaris,%0A%0AName: ${encodeURIComponent(d.name)}%0AEmail: ${encodeURIComponent(d.email)}%0APhone/WhatsApp: ${encodeURIComponent(d.phone)}%0ACountry: ${encodeURIComponent(d.country)}%0ATravelers: ${encodeURIComponent(d.travelers)}%0ABudget/person: ${encodeURIComponent(d.budget)}%0AStart date: ${encodeURIComponent(d.start)}%0ATrip length: ${encodeURIComponent(d.days)}%0AInterest: ${encodeURIComponent(d.interest)}%0A%0AMessage:%0A${encodeURIComponent(d.message)}`;
+}
+bookingForm.addEventListener('submit',function(e){e.preventDefault();const d=data();window.open('https://wa.me/254725569717?text='+makeText(d),'_blank');});
+function sendEmail(){const d=data();if(!d.name||!d.email||!d.phone){alert('Please fill in your name, email and phone/WhatsApp number.');return;}const subject=encodeURIComponent('Safari enquiry from '+d.name);const body=encodeURIComponent(`Name: ${d.name}\nEmail: ${d.email}\nPhone/WhatsApp: ${d.phone}\nCountry: ${d.country}\nTravelers: ${d.travelers}\nBudget/person: ${d.budget}\nStart date: ${d.start}\nTrip length: ${d.days}\nInterest: ${d.interest}\n\nMessage:\n${d.message}`);location.href='mailto:rafikisafaris254@gmail.com?subject='+subject+'&body='+body;}
+</script>
+</body>
+</html>

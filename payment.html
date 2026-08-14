@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Make a Payment — Rafiki Safaris</title>
+<meta name="description" content="Secure payment information for Rafiki Safaris bookings.">
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#f6f2e9;color:#222;line-height:1.6}
+.wrap{max-width:900px;margin:auto;padding:30px 22px}
+header{background:#14181f;color:#ede6d6;padding:22px 0} header a{color:#ede6d6;text-decoration:none}
+h1,h2{font-family:Georgia,serif;font-weight:500} h1{font-size:48px;margin:10px 0 15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:35px}
+.card{background:white;border:1px solid #ddd;padding:28px;box-shadow:0 8px 25px #0000000d}
+.paypal{border-top:4px solid #0070ba}.mpesa{border-top:4px solid #35a854}
+.label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#777}
+.email{font-size:18px;font-weight:bold;word-break:break-word}
+.note{background:#f1e8d7;padding:14px;border-left:4px solid #c97a2b;font-size:14px}
+.btn{display:inline-block;padding:13px 20px;margin-top:10px;border-radius:3px;text-decoration:none;font-weight:bold}
+.btn-paypal{background:#0070ba;color:white}.btn-whatsapp{background:#25d366;color:white}
+ol{padding-left:22px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}h1{font-size:38px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="index.html">← Rafiki Safaris</a></div></header>
+<main class="wrap">
+<div class="label">BOOKING PAYMENTS</div>
+<h1>Make your safari payment</h1>
+<p>Once your itinerary and quotation have been confirmed by Rafiki Safaris, you can use the payment method provided for your booking.</p>
+
+<div class="grid">
+<section class="card paypal">
+<h2>PayPal</h2>
+<p class="label">Receiving PayPal account</p>
+<p class="email">kennethkiptumkimutai@gmail.com</p>
+<p>Use the PayPal account above for an agreed booking deposit or balance payment. Confirm the amount and currency with Rafiki Safaris before sending funds.</p>
+<a class="btn btn-paypal" href="https://www.paypal.com/" target="_blank" rel="noopener">Open PayPal</a>
+</section>
+
+<section class="card mpesa">
+<h2>M-Pesa Express</h2>
+<p>For M-Pesa Express, Rafiki Safaris will initiate an STK Push to the customer's M-Pesa phone after the booking amount has been confirmed.</p>
+<div class="note"><strong>Payment setup:</strong> The live M-Pesa Express button requires Safaricom Daraja API credentials and the M-Pesa receiving number. These are intentionally not hard-coded until they are supplied.</div>
+<p>Do not send your M-Pesa PIN, OTP, or other confidential banking credentials to the website administrator.</p>
+</section>
+</div>
+
+<section class="card" style="margin-top:25px">
+<h2>Before you pay</h2>
+<ol>
+<li>Confirm your itinerary, travel dates, number of travelers and final quotation with Rafiki Safaris.</li>
+<li>Confirm the required deposit or balance and the payment currency.</li>
+<li>Pay only using the official payment details supplied by Rafiki Safaris.</li>
+<li>Send your payment reference/confirmation through the official contact channel so your booking can be matched to the payment.</li>
+</ol>
+<a class="btn btn-whatsapp" href="https://wa.me/254725569717?text=Hello%20Rafiki%20Safaris%2C%20I%20would%20like%20to%20confirm%20my%20payment%20details." target="_blank" rel="noopener">Confirm payment on WhatsApp</a>
+</section>
+</main>
+</body>
+</html>

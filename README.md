@@ -52,5 +52,5 @@ npx serve .
 
 ## Contact
 
-- Email: rafikitours@gmail.com
+- Email: rafikisafaris254@gmail.com
 - WhatsApp: +254 725 569 717
